@@ -38,3 +38,7 @@ _(dated, with reason — nothing here is proposed, designed or built again)_
 
 ## Notes
 Owner: friend of the user (the client). Hosting on the client's GitHub + Vercel, NOT the user's.
+
+## Decisions (2026-12-14, from the user)
+- No price shown to visitors before the owner replies. Price range / "from $X" / fixed-price wording / regular-clean discount → ruled out for now.
+- Keep it neutral: do not say the business is teenage-run.
