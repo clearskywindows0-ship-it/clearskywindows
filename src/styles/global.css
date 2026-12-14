@@ -2,7 +2,7 @@
 :root {
   --navy: #102A43;
   --sky: #48A9E6;
-  --sky-dark: #2F8FCC;
+  --sky-dark: #1F78B4; /* 4.6:1 on white, used for text and the main button */
   --white: #FFFFFF;
   --grey: #F4F7FA;
   --line: #E2E8EF;
@@ -53,8 +53,8 @@ p { margin: 0 0 1em; }
 }
 .btn:hover { transform: translateY(-1px); }
 .btn--lg { padding: 1rem 1.8rem; font-size: 1rem; }
-.btn--primary { background: var(--sky); color: var(--white); box-shadow: 0 6px 18px rgba(72, 169, 230, 0.35); }
-.btn--primary:hover { background: var(--sky-dark); }
+.btn--primary { background: var(--sky-dark); color: var(--white); box-shadow: 0 6px 18px rgba(31, 120, 180, 0.35); }
+.btn--primary:hover { background: #17608F; }
 .btn--ghost { border-color: rgba(255, 255, 255, 0.7); color: var(--white); }
 .btn--ghost:hover { background: var(--white); color: var(--navy); border-color: var(--white); }
 .link-arrow { font-weight: 700; color: var(--sky-dark); }
@@ -86,7 +86,7 @@ p { margin: 0 0 1em; }
   background: var(--sky); transform: scaleX(0); transform-origin: left; transition: transform 0.25s;
 }
 .nav__link:hover::after, .nav__link.active::after { transform: scaleX(1); }
-.burger { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
+.burger { display: none; background: none; border: 0; padding: 10px; min-width: 44px; min-height: 44px; cursor: pointer; }
 .burger span { display: block; width: 24px; height: 2px; background: var(--navy); margin: 5px 0; transition: transform 0.25s, opacity 0.25s; }
 .header--clear .burger span { background: var(--white); }
 .burger--open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -121,11 +121,12 @@ p { margin: 0 0 1em; }
   .hero__shade { background: linear-gradient(180deg, rgba(16, 42, 67, 0.35) 0%, rgba(16, 42, 67, 0.7) 40%, rgba(16, 42, 67, 0.95) 100%); }
 }
 .hero__content { position: relative; max-width: 1180px; animation: rise 0.9s ease both; }
-.hero__title { color: var(--white); font-size: clamp(2.6rem, 6.4vw, 4.8rem); max-width: 14ch; }
+.hero__title { color: var(--white); font-size: clamp(2rem, 9vw, 4.8rem); max-width: 14ch; overflow-wrap: break-word; }
 .hero__lead { font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 40rem; color: rgba(255, 255, 255, 0.88); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
 .hero__tags { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; color: #BFE0F5; margin-bottom: 1.5rem; }
-.hero__tags i { font-style: normal; opacity: 0.5; margin: 0 0.5rem; }
+.hero__tags { display: flex; flex-wrap: wrap; gap: 0.25rem 0; }
+.hero__tags span:not(:last-child)::after { content: '|'; opacity: 0.5; margin: 0 0.6rem; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
 /* Sections */
@@ -134,7 +135,7 @@ p { margin: 0 0 1em; }
 .section__head { max-width: 640px; margin-bottom: 3rem; }
 
 /* Service cards */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 2rem; }
 .card { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); transition: transform 0.3s, box-shadow 0.3s; display: flex; flex-direction: column; }
 .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
 .card__img { aspect-ratio: 16 / 9; background: var(--grey) center / cover; }
@@ -145,7 +146,7 @@ p { margin: 0 0 1em; }
 .ticks li::before { content: ''; position: absolute; left: 0; top: 0.45em; width: 0.9rem; height: 0.5rem; border-left: 2px solid var(--sky); border-bottom: 2px solid var(--sky); transform: rotate(-45deg); }
 
 /* Steps */
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 2rem; }
 .step { background: var(--white); padding: 2rem; border-radius: var(--radius); border: 1px solid var(--line); }
 .step__n { font-family: var(--serif); font-size: 2rem; color: var(--sky); display: block; margin-bottom: 0.75rem; }
 .step p { color: var(--muted); margin: 0; }
@@ -188,3 +189,7 @@ p { margin: 0 0 1em; }
   html { scroll-behavior: auto; }
   .reveal, .hero__content { opacity: 1; transform: none; transition: none; animation: none; }
 }
+
+/* Visible keyboard focus everywhere */
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
+body.menu-open { overflow: hidden; }

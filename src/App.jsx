@@ -19,7 +19,7 @@ const STUBS = [
   { path: '/services', eyebrow: 'Services', title: 'Window cleaning for homes and businesses' },
   { path: '/services/residential', eyebrow: 'Residential', title: 'Residential window cleaning' },
   { path: '/services/commercial', eyebrow: 'Commercial', title: 'Commercial window cleaning' },
-  { path: '/about', eyebrow: 'About us', title: 'Locally run, on the North Shore' },
+  { path: '/about', eyebrow: 'About', title: 'Locally run, on the North Shore' },
   { path: '/service-areas', eyebrow: 'Service areas', title: "Where we work on Sydney's North Shore" },
   { path: '/quote', eyebrow: 'Free quote', title: 'Get a free quote' },
   { path: '/contact', eyebrow: 'Contact', title: 'Get in touch' },

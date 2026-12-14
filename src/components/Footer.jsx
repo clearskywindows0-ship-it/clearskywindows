@@ -20,12 +20,12 @@ export default function Footer() {
         </div>
         <div>
           <h4>Company</h4>
-          <Link to="/about">About Us</Link>
+          <Link to="/about">About</Link>
           <Link to="/service-areas">Service Areas</Link>
           <Link to="/contact">Contact</Link>
         </div>
         <div>
-          <h4>Areas we cover</h4>
+          <h4>Service areas</h4>
           <p className="footer__areas">{SITE.suburbs.join(', ')} and surrounding suburbs.</p>
         </div>
       </div>

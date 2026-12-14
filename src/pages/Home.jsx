@@ -27,9 +27,9 @@ const SERVICES = [
 ]
 
 const STEPS = [
-  { n: '01', title: 'Tell us about the property', body: 'Use the quote form or call. Number of windows, storeys and any tricky access.' },
-  { n: '02', title: 'Get a clear price', body: 'You see the full price before any work is booked.' },
-  { n: '03', title: 'We clean', body: 'Glass, frames and sills, inside and out, exactly as quoted.' },
+  { n: '01', title: 'Tell us about the property', body: 'Number of windows, storeys and anything tricky to reach.' },
+  { n: '02', title: 'Get your quote', body: '[PLACEHOLDER: how and when the quote arrives, from the client]' },
+  { n: '03', title: 'We clean', body: 'Glass, frames and sills, cleaned to the job you booked.' },
 ]
 
 export default function Home() {
@@ -39,7 +39,7 @@ export default function Home() {
       <section className="hero" style={{ backgroundImage: `url(${PHOTOS.hero})` }}>
         <div className="hero__shade" />
         <div className="container hero__content">
-          <p className="hero__tags">Locally operated <i>|</i> Residential &amp; Commercial <i>|</i> Flexible Scheduling</p>
+          <p className="hero__tags"><span>Locally operated</span><span>Residential &amp; Commercial</span><span>Flexible Scheduling</span></p>
           <h1 className="hero__title">See the Difference.<br />Enjoy the View.</h1>
           <p className="hero__lead">
             Professional window cleaning across Sydney's North Shore. Reliable service,
@@ -68,7 +68,7 @@ export default function Home() {
                   <ul className="ticks">
                     {s.points.map((p) => <li key={p}>{p}</li>)}
                   </ul>
-                  <Link to={s.to} className="link-arrow">Read more</Link>
+                  <Link to={s.to} className="link-arrow">More on {s.title.toLowerCase()}</Link>
                 </div>
               </Reveal>
             ))}
@@ -100,7 +100,7 @@ export default function Home() {
         <div className="container split">
           <Reveal>
             <p className="eyebrow">Service areas</p>
-            <h2>Based on the North Shore, working on the North Shore</h2>
+            <h2>Local to the North Shore</h2>
             <p className="muted">
               We clean in {SITE.suburbs.slice(0, -1).join(', ')} and {SITE.suburbs.at(-1)}, plus the
               suburbs around them. Not sure if you're covered? Ask when you request a quote.
@@ -118,7 +118,7 @@ export default function Home() {
         <div className="container cta-band__inner">
           <div>
             <h2>Ready for clearer windows?</h2>
-            <p>Tell us about your property and we'll send a fixed price.</p>
+            <p>Tell us about your property and we'll get back to you with a quote.</p>
           </div>
           <Link to="/quote" className="btn btn--primary btn--lg">Get a Free Quote</Link>
         </div>
