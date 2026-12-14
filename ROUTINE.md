@@ -1,7 +1,7 @@
 # Standing routines — Clear Sky Windows
 
 ## Where this lives
-- Repo: unknown — not created yet (will be on the CLIENT's GitHub, not the user's)
+- Repo: https://github.com/clearskywindows0-ship-it/clearskywindows (client owns it; user BarneyBoy232 pushes as collaborator). Commit identity: Clear Sky Windows <clearskywindows0@gmail.com> (repo-local).
 - Host: unknown — not created yet (will be the CLIENT's Vercel account)
 - Live at: unknown — client's domain not known yet (do NOT assume a zenithurl.com subdomain; this is a client site)
 - Backend: none yet — enquiry management + admin dashboard planned; provider and project id unknown
@@ -20,7 +20,7 @@
 - **Commit identity check before any push** — before every push to the client's repo.
   Verify: `git log --format='%an <%ae>' origin/main..HEAD` shows only the agreed identity (not the user's personal email, not build@localhost once a real identity is set).
 
-- **Push to GitHub (client's repo)** — whenever any file changed this chat. BLOCKED until the client's repo exists and access is set up.
+- **Push to GitHub (client's repo)** — whenever any file changed this chat. Unblocked 2026-12-14.
   Verify: `git status` clean, `git ls-remote origin main` hash equals local HEAD.
 
 - **Vercel deploy green (client's Vercel account)** — after every push. BLOCKED until linked.
